@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Resume</title>
+    <link rel="stylesheet" href="resume.css">
+</head>
+<body>
+    <div class="resume-container">
+        
+        <aside class="sidebar">
+            <div class="info section"> <h2>Contact</h2>
+                <div class="editable-content">
+                    <p>📍 Bhubaneswar, India</p>
+                    <p>📞 +91 7894302297</p>
+                    <p>📧 raj4@gmail.com</p>
+                </div>
+                <span class="move-controls">
+                    <button class="move-up">⬆</button>
+                    <button class="move-down">⬇</button>
+                </span>
+            </div>
+
+            <div class="section">
+                <h2>Summary</h2>
+                <div class="editable-content">
+                    <p>
+                        Passionate Web Developer with a strong focus on creating responsive, 
+                        user-friendly websites. Skilled in front-end design, clean coding...
+                    </p>
+                </div>
+                <span class="move-controls">
+                    <button class="move-up">⬆</button>
+                    <button class="move-down">⬇</button>
+                </span>
+            </div>
+
+            <div class="section">
+                <h2>Skills</h2>
+                <div class="editable-content">
+                    <ul>
+                        <li>Html</li>
+                        <li>Css</li>
+                        <li>Javascript</li>
+                        <li>PHP</li>
+                    </ul>
+                </div>
+                <span class="move-controls">
+                    <button class="move-up">⬆</button>
+                    <button class="move-down">⬇</button>
+                </span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="editable-content">
+                    <h1>Virat Kohli</h1>
+                </div>
+            </header>
+
+            <section class="section experience">
+                <h2>Experience</h2>
+                <div class="editable-content">
+                    <div class="job">
+                        <h3>Senior web developer | WIPRO</h3>
+                        <span class="date">Feb 2017 – Present | Bhubaneswar, India</span>
+                        <ul>
+                            <li>Led a team of developers to create responsive web applications.</li>
+                        </ul>
+                    </div>
+                    <div class="job">
+                        <h3>Web developer | TCS</h3>
+                        <span class="date">Jan 2015 – Jan 2017 | Mumbai, India</span>
+                        <ul>
+                            <li>Developed and maintained company websites...</li>
+                        </ul>
+                    </div>
+                </div>
+                <span class="move-controls">
+                    <button class="move-up">⬆</button>
+                    <button class="move-down">⬇</button>
+                </span>
+            </section>
+
+            <section class="section education">
+                <h2>Education</h2>
+                <div class="editable-content">
+                    <p><strong>Bachelors In Computer Science</strong></p>
+                    <p>FM University, Balasore</p>
+                </div>
+                <span class="move-controls">
+                    <button class="move-up">⬆</button>
+                    <button class="move-down">⬇</button>
+                </span>
+            </section>
+
+            <div class="controls">
+                <button id="editBtn">Edit</button>
+                <button id="saveBtn" style="display: none;">Save</button>
+                <button id="showBtn">Preview</button>
+                <button id="historyBtn">History</button>
+                <button id="addSectionBtn" style="display: none;">+ Add New Section</button>
+            </div>
+            
+        </main>
+    </div>
+
+    <script src="resume.js"></script>
+</body>
+</html>

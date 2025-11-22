@@ -1,0 +1,276 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* BODY */
+body {
+  background: linear-gradient(135deg, #6fa3a9, #cfd7da);
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px;
+}
+
+/* MAIN RESUME CONTAINER */
+.resume-container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 90%;
+  max-width: 850px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  
+  /* --- NEW: Added a subtle fade-in animation --- */
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* SIDEBAR */
+.sidebar {
+  background: #0097a7;
+  color: #fff;
+  width: 30%;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sidebar h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+  color: #e0f7fa;
+}
+
+.sidebar p,
+.sidebar li {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  margin-bottom: 6px;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  width: 70%;
+  padding: 2rem 2.5rem;
+  background: #ffffff;
+}
+
+.main-content header h1 {
+  font-size: 2rem;
+  color: #006064;
+  margin-bottom: 1.2rem;
+}
+
+.main-content h2 {
+  color: #0097a7;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.job {
+  margin-bottom: 1.5rem;
+}
+
+.job h3 {
+  color: #333;
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.date {
+  color: #777;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.job ul {
+  list-style: disc;
+  margin-left: 20px;
+  color: #444;
+  line-height: 1.5;
+}
+
+.education p {
+  color: #333;
+  margin-bottom: 0.3rem;
+  font-size: 0.95rem;
+}
+
+/* CONTROL BUTTONS */
+.controls {
+  margin-top: 25px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  background: #0097a7;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.controls button:hover {
+  background: #007a89;
+  transform: scale(1.05);
+}
+
+/* RESPONSIVE (TABLETS + MOBILES) */
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+
+  .resume-container {
+    flex-direction: column;
+    width: 100%;
+    padding: 0;
+  }
+
+  .sidebar,
+  .main-content {
+    width: 100%;
+    padding: 1.5rem;
+  }
+
+  .main-content header h1 {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .controls {
+    justify-content: center;
+  }
+}
+
+/* EXTRA SMALL DEVICES */
+@media (max-width: 480px) {
+  .main-content header h1 {
+    font-size: 1.4rem;
+  }
+
+  .sidebar h2 {
+    font-size: 0.9rem;
+  }
+
+  .sidebar p,
+  .sidebar li,
+  .education p {
+    font-size: 0.85rem;
+  }
+}
+
+/* ---------------------------------------------------- */
+/* --- NEW STYLES FOR EDIT/MOVE/HOVER FEATURES --- */
+/* ---------------------------------------------------- */
+
+/* 1. Make sections relative for move buttons */
+.sidebar .section,
+.sidebar .info,
+.main-content .section {
+  position: relative; 
+}
+
+/* 2. Style for the editing box (uses your theme color) */
+.editable-content.is-editing {
+  background-color: #f8f9fa; /* A very light gray */
+  outline: 2px dashed #0097a7; /* Uses your theme color! */
+  padding: 10px;
+  border-radius: 5px;
+  min-height: 30px;
+}
+
+/* 3. Special style for editing on the DARK sidebar */
+.sidebar .editable-content.is-editing {
+  background-color: rgba(255, 255, 255, 0.1);
+  outline: 2px dashed #e0f7fa; /* Uses your light sidebar text color */
+}
+
+/* 4. Fix for header h1 padding when editing */
+header .editable-content.is-editing {
+  padding: 10px;
+}
+
+/* 5. Container for move buttons (Up/Down) */
+.move-controls {
+  display: none; /* Hidden by default */
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #f8f9fa; /* Light gray, works on all backgrounds */
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+/* Show controls on hover ONLY when editing */
+.editable-content.is-editing:hover .move-controls {
+  opacity: 1;
+}
+/* For sections where content is separate */
+.section:hover .move-controls {
+    opacity: 1;
+}
+
+.move-controls button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 8px;
+  color: #333; /* Dark icon color */
+  transition: background-color 0.2s ease;
+}
+.move-controls button:hover {
+  background: #e0e0e0;
+  color: #000;
+}
+
+/* 6. Subtle hover effect for list items */
+.sidebar li,
+.job ul li {
+  transition: transform 0.2s ease-out;
+}
+.sidebar li:hover,
+.job ul li:hover {
+  transform: translateX(5px);
+}
+
+/* 7. The fade-in animation definition */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
